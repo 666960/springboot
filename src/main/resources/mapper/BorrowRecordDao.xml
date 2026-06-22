@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.springboot.dao.BorrowRecordDao">
+
+    <select id="exists" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM borrow_record
+        where user_id=#{userId} AND book_id=#{bookId} AND status=#{status}
+    </select>
+
+    <insert id="addRecord">
+        INSERT INTO borrow_record(user_id,book_id,status,borrow_time) VALUES (#{userId},#{bookId},#{status},#{borrowTime})
+    </insert>
+
+    <select id="findById" resultType="org.example.springboot.entity.BorrowRecord">
+        SELECT * FROM borrow_record WHERE id=#{id}
+    </select>
+
+    <select id="findByUserIdAndBookId" resultType="org.example.springboot.entity.BorrowRecord">
+        SELECT * FROM borrow_record WHERE user_id=#{userId} AND book_id=#{bookId} and status=1 limit 1
+    </select>
+
+    <select id="findByUserId" resultType="org.example.springboot.entity.BorrowRecord">
+        SELECT * FROM borrow_record WHERE user_id=#{userId} order by borrow_time desc
+    </select>
+
+    <update id="updateReturn">
+        UPDATE borrow_record set status=2,return_time=NOW() WHERE id=#{id}
+    </update>
+</mapper>
+
